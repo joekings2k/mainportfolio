@@ -7,6 +7,7 @@ type Props = {
   totalSlots: number;
   onPrev: () => void;
   onNext: () => void;
+  className?: string;
 };
 
 const Rail = ({
@@ -16,6 +17,7 @@ const Rail = ({
   totalSlots,
   onPrev,
   onNext,
+  className = "max-w-[1180px]",
 }: Props) => {
   const fillWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   const shown = Math.min(workCount, centerIndex + 1);
@@ -23,7 +25,7 @@ const Rail = ({
   const nextDisabled = centerIndex >= totalSlots - 1;
 
   return (
-    <div className="w-full max-w-[1180px] mx-auto px-6 md:px-14">
+    <div className={`w-full mx-auto px-6 md:px-14 ${className}`}>
       <div className="flex items-center gap-7">
         <div className="flex gap-2.5">
           <button

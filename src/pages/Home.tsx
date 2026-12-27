@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Headers from "../components/headers";
 import Herosect from "../components/herosect";
 import About from "../components/about";
+import EyeDive from "../components/eyeDive";
 import Experience from "../components/experience";
 import Works from "../components/works";
 import Services from "../components/myservices";
@@ -27,13 +28,8 @@ const Home = () => {
     <div className="mainContainer">
       <Headers />
 
-      <section id="home" data-theme="light">
-        <Herosect />
-      </section>
-
-      <section id="about">
-        <About />
-      </section>
+      {/* renders #home and #about, joined by the particle transition */}
+      <EyeDive hero={<Herosect />} about={<About />} />
 
       <section id="experience" data-theme="dark">
         <Experience />
