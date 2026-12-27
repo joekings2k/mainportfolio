@@ -39,6 +39,7 @@ const HeroHeadline = ({ setIshovered, inverted = false }: HeadlineProps) => {
       </div>
 
       <aside
+        data-dive-source={inverted ? undefined : ""}
         onMouseEnter={() => setIshovered(true)}
         onMouseLeave={() => setIshovered(false)}
         className="text-[clamp(2.6rem,13vw,6rem)] font-extrabold leading-[0.95] tracking-tight text-center"

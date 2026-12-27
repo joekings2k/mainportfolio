@@ -6,7 +6,10 @@ const Masthead = () => {
           <span className="about-accent-bar inline-block w-7 h-px bg-[#7BC47F]" />
           <span>Full-stack developer · est. 2022</span>
         </div>
-        <h1 className="font-semibold leading-[0.92] tracking-[-0.04em] text-[#F4F1EA] text-[clamp(64px,9vw,132px)]">
+        <h1
+          data-dive-target
+          className="font-semibold leading-[0.92] tracking-[-0.04em] text-[#F4F1EA] text-[clamp(64px,9vw,132px)]"
+        >
           Jonathan,
           <br />
           <em className="font-['Instrument_Serif'] italic font-normal tracking-[-0.02em] text-[#F4F1EA]">

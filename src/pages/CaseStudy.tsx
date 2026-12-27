@@ -7,7 +7,8 @@ import {
   type WorkItem,
 } from "../components/works/data";
 import MaskReveal from "../components/shared/MaskReveal";
-import CoverArt from "../components/works/coverArt";
+import BoardArt from "../components/works/boardArt";
+import { aspectOf } from "../components/works/assembly/parts";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -44,7 +45,7 @@ const Section = ({
 /** The full case-study page content. Rendered twice by CaseStudy — once as the
  *  base layer, once inside the inverted spotlight layer — so both copies share
  *  exactly one source of truth and line up pixel-for-pixel. */
-const CaseBody = ({ item }: { item: WorkItem }) => {
+const CaseBody = ({ item, shared }: { item: WorkItem; shared?: boolean }) => {
   const s = item.study;
   const index = caseStudies.findIndex((w) => w.slug === item.slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
@@ -106,7 +107,12 @@ const CaseBody = ({ item }: { item: WorkItem }) => {
         </header>
 
         {/* hero image (screenshot, or code-drawn cover when there's no shot) */}
-        <figure data-spotlight="240" className="relative w-full h-[clamp(240px,46vw,540px)] rounded-2xl overflow-hidden border border-[#2A2E2A] bg-[#121412]">
+        <figure
+          data-spotlight="240"
+          // where the picture from Selected Work lands (base copy only)
+          data-work-shot={shared ? "" : undefined}
+          style={{ aspectRatio: aspectOf(item) }}
+          className="relative w-full rounded-2xl overflow-hidden border border-[#2A2E2A] bg-[#121412]">
           {item.image ? (
             <img
               src={item.image}
@@ -114,7 +120,7 @@ const CaseBody = ({ item }: { item: WorkItem }) => {
               className="w-full h-full object-cover"
             />
           ) : item.cover ? (
-            <CoverArt cover={item.cover} />
+            <BoardArt item={item} />
           ) : null}
         </figure>
 
@@ -285,7 +291,7 @@ const CaseStudy = () => {
         baseSize={50}
         hoverSize={50}
         revealClassName="mask-invert"
-        base={<CaseBody item={item} />}
+        base={<CaseBody item={item} shared />}
         reveal={<CaseBody item={item} />}
       />
     </main>

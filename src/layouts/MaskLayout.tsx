@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import {
@@ -31,8 +31,10 @@ const MaskLayout = () => {
   }, [x, y]);
   const maskPosition = useMotionTemplate`${springX}px ${springY}px`;
 
+  const lenisRef = useRef<Lenis | null>(null);
   useEffect(() => {
     const lenis = new Lenis();
+    lenisRef.current = lenis;
     function raf(time: number) {
       lenis.raf(time);
       requestAnimationFrame(raf);
@@ -40,6 +42,12 @@ const MaskLayout = () => {
     requestAnimationFrame(raf);
     return () => lenis.destroy();
   }, []);
+
+  // Drop leftover scroll momentum, or it would carry on down the case study.
+  useEffect(() => {
+    if (pathname.startsWith("/work/"))
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, [pathname]);
 
   // Case-study pages have their own full-page reveal, so skip the global dot.
   const showGlobalMask = !pathname.startsWith("/work/");

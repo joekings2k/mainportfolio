@@ -1,7 +1,7 @@
-import worksect1 from "../../assets/worksect1.png";
-import worksect2 from "../../assets/worksect2.png";
-import worksect3 from "../../assets/worksect3.png";
-import worksect4 from "../../assets/worksect4.png";
+import worksect1 from "../../assets/work/toons-central.jpg";
+import worksect2 from "../../assets/work/numisnest.jpg";
+import worksect3 from "../../assets/work/quick-artisan.jpg";
+import worksect4 from "../../assets/work/ai-data-scraper.jpg";
 
 export type CaseDecision = { choice: string; detail: string };
 
@@ -23,6 +23,8 @@ export type CaseStudy = {
 export type WorkItem = {
   slug: string;
   image?: string;
+  /** pixel size of `image`, needed when it has no entry in assembly/parts.ts */
+  imageSize?: [number, number];
   /** code-drawn cover when there's no frontend shot (used on card + case study) */
   cover?: ArchCover;
   title: string;
@@ -268,6 +270,7 @@ const extraCaseStudies: WorkItem[] = [
   {
     slug: "ai-data-scraper",
     image: worksect4,
+    imageSize: [2048, 1098],
     title: "AI-Powered Data Scraper",
     badge: "Full-Stack",
     year: "2023",
